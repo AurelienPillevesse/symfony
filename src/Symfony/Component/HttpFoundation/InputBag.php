@@ -186,31 +186,4 @@ final class InputBag extends ParameterBag
 
         throw new BadRequestException(\sprintf('Input value "%s" is invalid and flag "FILTER_NULL_ON_FAILURE" was not set.', $key));
     }
-
-    private static function filterArray(array $value, int $filter, array $options, bool &$invalid, array &$references = []): array
-    {
-        foreach ($value as $key => $item) {
-            if (!\is_array($item)) {
-                $value[$key] = filter_var($item, $filter, $options);
-                $invalid = $invalid || null === $value[$key];
-                continue;
-            }
-
-            $id = \ReflectionReference::fromArrayElement($value, $key)?->getId();
-            if (null !== $id && isset($references[$id])) {
-                continue;
-            }
-            if (null !== $id) {
-                $references[$id] = true;
-            }
-
-            $value[$key] = self::filterArray($item, $filter, $options, $invalid, $references);
-
-            if (null !== $id) {
-                unset($references[$id]);
-            }
-        }
-
-        return $value;
-    }
 }

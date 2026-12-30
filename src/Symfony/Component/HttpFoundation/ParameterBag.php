@@ -324,7 +324,7 @@ class ParameterBag implements \IteratorAggregate, \Countable
         return \count($this->parameters);
     }
 
-    private static function filterArray(array $value, int $filter, array $options, bool &$invalid, array &$references = []): array
+    protected static function filterArray(array $value, int $filter, array $options, bool &$invalid, array &$references = []): array
     {
         foreach ($value as $key => $item) {
             if (!\is_array($item)) {
